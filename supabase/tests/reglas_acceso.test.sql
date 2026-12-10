@@ -128,8 +128,8 @@ select throws_ok($$ insert into postulaciones (postulante_id, puesto_id)
 
 -- 18. Galería: sin membresía, máximo 5
 select pg_temp.como('00000000-0000-0000-0000-00000000000c');
-insert into medios (perfil_id, tipo, ruta) select auth.uid(), 'foto', 'x/' || g from generate_series(1, 5) g;
-select throws_ok($$ insert into medios (perfil_id, tipo, ruta) values (auth.uid(), 'foto', 'x/6') $$,
+insert into medios (perfil_id, tipo, ruta) select auth.uid(), 'foto', auth.uid() || '/' || g from generate_series(1, 5) g;
+select throws_ok($$ insert into medios (perfil_id, tipo, ruta) values (auth.uid(), 'foto', auth.uid() || '/6') $$,
   'Sin membresía podés subir hasta 5 fotos o videos', 'límite de 5 en la galería sin membresía');
 
 -- 19-20. Ficha de salud: la ven el cliente y su tatuador, nadie más

@@ -1170,7 +1170,35 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "puntajes_estudios": {
+                  Row: {
+                    "cantidad": number | null,"estudio_id": string | null,"promedio": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "reseñas_estudio_id_fkey"
+      columns: ["estudio_id"]
+isOneToOne: false
+      referencedRelation: "estudios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"puntajes_tatuadores": {
+                  Row: {
+                    "cantidad": number | null,"promedio": number | null,"tatuador_id": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "reseñas_tatuador_id_fkey"
+      columns: ["tatuador_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Functions: {
             "abrir_conversacion":
@@ -1200,6 +1228,11 @@ isOneToOne: false
 "integra_estudio":
 { Args: { "e": string }; Returns: boolean
                            },
+"mi_bandeja":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "conversacion_id": string,"otro_avatar": string,"otro_id": string,"otro_nombre": string,"sin_leer": boolean,"ultimo_en": string,"ultimo_es_mio": boolean,"ultimo_texto": string
+            }[]
+                           },
 "mi_rol":
 { Args: Record<PropertyKey, never>; Returns: Database["public"]['Enums']["rol"]
                            },
@@ -1208,6 +1241,9 @@ isOneToOne: false
                            },
 "participa":
 { Args: { "c": string }; Returns: boolean
+                           },
+"puede_escribir_archivo":
+{ Args: { "bucket": string,"ruta": string }; Returns: boolean
                            },
 "puede_postularse":
 { Args: { "p": Omit<Database["public"]['Tables']["postulaciones"]['Row'], Database["public"]['Tables']["postulaciones"]['ComputedFields']> }; Returns: boolean
