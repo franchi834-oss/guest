@@ -22,6 +22,8 @@ y anotar acá la nueva fecha y el motivo.
 | 2026-12-09 | **Redondeo hacia arriba a la centena** ($ 8.250 → $ 8.300). |
 | 2026-12-09 | **Precio congelado al pagar:** cada pago guarda monto USD, monto ARS y la cotización usada. |
 | 2026-12-09 | **Precios que cargan los usuarios** (cursos, insumos, puestos de expo, turnos): cada uno elige USD o ARS. |
+| 2026-12-10 | **Membresía combinada tatuador + estudio:** USD 14 (5 + 9) y USD 21 con ventas (8 + 13). |
+| 2026-12-10 | **Comisiones en 0 %** sobre señas, pedidos de insumos, propinas e impulsos. Se mantienen cursos 2 % y puestos de expo 5 %. |
 | 2026-12-09 | **Proveedor de pagos: Mercado Pago.** Suscripciones para membresías; pagos divididos (marketplace) para el resto, así la plata no pasa por la app. |
 
 ## Técnicas
@@ -30,12 +32,11 @@ y anotar acá la nueva fecha y el motivo.
 |---|---|
 | 2026-12-09 | Next.js 16 + Supabase + Vercel. |
 | 2026-12-09 | **Cache Components desactivado:** casi todo depende de la sesión; render dinámico simple. Reevaluar si hay problemas de rendimiento. |
-| 2026-12-09 | **Un rol por cuenta,** elegido una vez después del registro. Un tatuador que además tiene estudio usa dos cuentas (reevaluar si molesta). |
+| 2026-12-10 | **Un rol por cuenta,** elegido una vez después del registro, con una excepción: existe el rol **tatuador con estudio** (`tatuador_estudio`), que cuenta como tatuador y como estudio. Un tatuador o un estudio puede pasar a ese rol desde su perfil. En la base se usa `tiene_rol()` en lugar de comparar el rol directamente. |
 | 2026-12-09 | Comisiones de la app en la tabla `comisiones` (editable sin deploy). |
 
 ## Pendientes de decidir
 
-- **Comisiones** sobre señas, pedidos de insumos, propinas e impulsos (hoy en 0 %). Definidas: cursos 2 %, puestos de expo 5 %.
 - **Pago protegido de la seña:** confirmar en la documentación de Mercado Pago cómo retener el dinero hasta el turno.
 - **Membresías:** confirmar que Mercado Pago permite actualizar el monto de una suscripción antes de cada cobro.
 - **Verificación de identidad:** elegir proveedor con validación RENAPER.

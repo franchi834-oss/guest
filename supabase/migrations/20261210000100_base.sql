@@ -8,7 +8,9 @@ create extension if not exists citext with schema extensions;
 -- ---------------------------------------------------------------------
 -- Tipos
 -- ---------------------------------------------------------------------
-create type public.rol as enum ('tatuador', 'estudio', 'cliente', 'aprendiz', 'tienda', 'organizador');
+-- 'tatuador_estudio': una sola cuenta que es tatuador y además tiene estudio.
+create type public.rol as enum
+  ('tatuador', 'estudio', 'tatuador_estudio', 'cliente', 'aprendiz', 'tienda', 'organizador');
 
 -- ---------------------------------------------------------------------
 -- Catálogos
@@ -113,6 +115,15 @@ language sql stable security definer set search_path = '' as $$
   select rol from public.perfiles where id = auth.uid();
 $$;
 
+-- ¿El usuario actual actúa con este rol? La cuenta 'tatuador_estudio' cuenta como ambos.
+create or replace function public.tiene_rol(r public.rol) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select coalesce((
+    select rol = r or (rol = 'tatuador_estudio' and r in ('tatuador', 'estudio'))
+    from public.perfiles where id = auth.uid()
+  ), false);
+$$;
+
 -- Código de referido corto y legible (sin caracteres ambiguos).
 create or replace function public.nuevo_codigo_referido() returns text
 language plpgsql volatile set search_path = '' as $$
@@ -150,14 +161,17 @@ end $$;
 create trigger al_crear_usuario after insert on auth.users
   for each row execute function public.crear_perfil_nuevo_usuario();
 
--- El rol se elige una sola vez, después del registro.
+-- El rol se elige una sola vez, después del registro. Única excepción: un
+-- tatuador o un estudio puede pasar a 'tatuador_estudio' (sumar la otra parte).
 create or replace function public.elegir_rol(nuevo public.rol) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
   if auth.uid() is null then
     raise exception 'Tenés que iniciar sesión';
   end if;
-  update public.perfiles set rol = nuevo where id = auth.uid() and rol is null;
+  update public.perfiles set rol = nuevo
+  where id = auth.uid()
+    and (rol is null or (nuevo = 'tatuador_estudio' and rol in ('tatuador', 'estudio')));
   if not found then
     raise exception 'El rol ya fue elegido';
   end if;

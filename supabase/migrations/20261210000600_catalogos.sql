@@ -35,10 +35,13 @@ insert into public.planes (codigo, rol, nombre, precio_usd, permite_vender) valu
   ('tatuador_ventas', 'tatuador', 'Tatuador con ventas', 8, true),
   ('estudio', 'estudio', 'Estudio', 9, false),
   ('estudio_ventas', 'estudio', 'Estudio con ventas', 13, true),
-  ('aprendiz', 'aprendiz', 'Aprendiz', 5, false);
+  ('aprendiz', 'aprendiz', 'Aprendiz', 5, false),
+  -- Tatuador con estudio: suma de los dos planes (5 + 9 y 8 + 13).
+  ('tatuador_estudio', 'tatuador_estudio', 'Tatuador y estudio', 14, false),
+  ('tatuador_estudio_ventas', 'tatuador_estudio', 'Tatuador y estudio con ventas', 21, true);
 
 -- Comisiones definidas en el prototipo: cursos 2 %, puestos de expo 5 %.
--- El resto queda en 0 hasta que se decida (ver docs/decisiones.md).
+-- El resto en 0 % por decisión del 2026-12-10 (ver docs/decisiones.md).
 insert into public.comisiones (tipo, pct) values
   ('membresia', 0), ('seña', 0), ('curso', 2), ('puesto_expo', 5),
   ('pedido', 0), ('propina', 0), ('impulso', 0);

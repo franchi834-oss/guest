@@ -1217,10 +1217,13 @@ isOneToOne: false
                            },
 "tiene_membresia":
 { Args: { "uid"?: string }; Returns: boolean
+                           },
+"tiene_rol":
+{ Args: { "r": Database["public"]['Enums']["rol"] }; Returns: boolean
                            }
           }
           Enums: {
-            "estado_pago": "pendiente"|"aprobado"|"retenido"|"liberado"|"rechazado"|"reembolsado"|"cancelado","estado_postulacion": "pendiente"|"preaprobada"|"confirmada"|"rechazada"|"retirada"|"completada","estado_publicacion": "borrador"|"publicada"|"cerrada","estado_suscripcion": "pendiente"|"activa"|"pausada"|"cancelada"|"vencida","estado_turno": "cotizacion"|"reservado"|"confirmado"|"realizado"|"cancelado"|"disputa","moneda": "USD"|"ARS","rol": "tatuador"|"estudio"|"cliente"|"aprendiz"|"tienda"|"organizador","rol_equipo": "dueño"|"admin"|"tatuador"|"encargado"|"aprendiz","tipo_contenido": "seminario_pago"|"seminario_gratis"|"ebook"|"video"|"blog","tipo_pago": "membresia"|"seña"|"curso"|"puesto_expo"|"pedido"|"propina"|"impulso","tipo_publicacion": "guest"|"residencia","tipo_puesto": "encargado"|"aprendiz"
+            "estado_pago": "pendiente"|"aprobado"|"retenido"|"liberado"|"rechazado"|"reembolsado"|"cancelado","estado_postulacion": "pendiente"|"preaprobada"|"confirmada"|"rechazada"|"retirada"|"completada","estado_publicacion": "borrador"|"publicada"|"cerrada","estado_suscripcion": "pendiente"|"activa"|"pausada"|"cancelada"|"vencida","estado_turno": "cotizacion"|"reservado"|"confirmado"|"realizado"|"cancelado"|"disputa","moneda": "USD"|"ARS","rol": "tatuador"|"estudio"|"tatuador_estudio"|"cliente"|"aprendiz"|"tienda"|"organizador","rol_equipo": "dueño"|"admin"|"tatuador"|"encargado"|"aprendiz","tipo_contenido": "seminario_pago"|"seminario_gratis"|"ebook"|"video"|"blog","tipo_pago": "membresia"|"seña"|"curso"|"puesto_expo"|"pedido"|"propina"|"impulso","tipo_publicacion": "guest"|"residencia","tipo_puesto": "encargado"|"aprendiz"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1340,7 +1343,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "estado_pago": ["pendiente", "aprobado", "retenido", "liberado", "rechazado", "reembolsado", "cancelado"],"estado_postulacion": ["pendiente", "preaprobada", "confirmada", "rechazada", "retirada", "completada"],"estado_publicacion": ["borrador", "publicada", "cerrada"],"estado_suscripcion": ["pendiente", "activa", "pausada", "cancelada", "vencida"],"estado_turno": ["cotizacion", "reservado", "confirmado", "realizado", "cancelado", "disputa"],"moneda": ["USD", "ARS"],"rol": ["tatuador", "estudio", "cliente", "aprendiz", "tienda", "organizador"],"rol_equipo": ["dueño", "admin", "tatuador", "encargado", "aprendiz"],"tipo_contenido": ["seminario_pago", "seminario_gratis", "ebook", "video", "blog"],"tipo_pago": ["membresia", "seña", "curso", "puesto_expo", "pedido", "propina", "impulso"],"tipo_publicacion": ["guest", "residencia"],"tipo_puesto": ["encargado", "aprendiz"]
+            "estado_pago": ["pendiente", "aprobado", "retenido", "liberado", "rechazado", "reembolsado", "cancelado"],"estado_postulacion": ["pendiente", "preaprobada", "confirmada", "rechazada", "retirada", "completada"],"estado_publicacion": ["borrador", "publicada", "cerrada"],"estado_suscripcion": ["pendiente", "activa", "pausada", "cancelada", "vencida"],"estado_turno": ["cotizacion", "reservado", "confirmado", "realizado", "cancelado", "disputa"],"moneda": ["USD", "ARS"],"rol": ["tatuador", "estudio", "tatuador_estudio", "cliente", "aprendiz", "tienda", "organizador"],"rol_equipo": ["dueño", "admin", "tatuador", "encargado", "aprendiz"],"tipo_contenido": ["seminario_pago", "seminario_gratis", "ebook", "video", "blog"],"tipo_pago": ["membresia", "seña", "curso", "puesto_expo", "pedido", "propina", "impulso"],"tipo_publicacion": ["guest", "residencia"],"tipo_puesto": ["encargado", "aprendiz"]
           }
         }
 } as const

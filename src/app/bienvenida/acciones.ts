@@ -5,7 +5,7 @@ import { z } from "zod";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import type { EstadoForm } from "@/app/(auth)/acciones";
 
-const roles = ["tatuador", "estudio", "cliente", "aprendiz", "tienda", "organizador"] as const;
+const roles = ["tatuador", "estudio", "tatuador_estudio", "cliente", "aprendiz", "tienda", "organizador"] as const;
 
 export async function elegirRol(_: EstadoForm, form: FormData): Promise<EstadoForm> {
   const rol = z.enum(roles).safeParse(form.get("rol"));

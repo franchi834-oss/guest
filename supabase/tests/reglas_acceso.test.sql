@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(22);
+select plan(28);
 
 -- ---------------------------------------------------------------------
 -- Datos de prueba
@@ -30,6 +30,7 @@ select pg_temp.crear_usuario('00000000-0000-0000-0000-00000000000b', 'tatu@test.
 select pg_temp.crear_usuario('00000000-0000-0000-0000-00000000000c', 'tatu2@test.com');
 select pg_temp.crear_usuario('00000000-0000-0000-0000-00000000000d', 'cliente@test.com');
 select pg_temp.crear_usuario('00000000-0000-0000-0000-00000000000e', 'aprendiz@test.com');
+select pg_temp.crear_usuario('00000000-0000-0000-0000-00000000000f', 'tatuestudio@test.com');
 
 -- 1. Al registrarse se crea el perfil, sin rol y con código de referido
 select is(
@@ -149,6 +150,22 @@ select pg_temp.como('00000000-0000-0000-0000-00000000000c');
 select throws_ok($$ select abrir_conversacion('00000000-0000-0000-0000-00000000000b') $$,
   'No podés escribir a este perfil', 'bloqueado no puede abrir chat');
 select throws_ok($$ select * from cuentas_mp $$, '42501', null, 'tokens de Mercado Pago inaccesibles');
+
+-- 23-28. Tatuador con estudio: una cuenta que es las dos cosas
+select pg_temp.como('00000000-0000-0000-0000-00000000000f');
+select elegir_rol('tatuador');
+select lives_ok($$ select elegir_rol('tatuador_estudio') $$, 'un tatuador puede sumar su estudio');
+select lives_ok($$ insert into estudios (dueño_id, nombre) values (auth.uid(), 'Mi Estudio') $$,
+  'tatuador con estudio crea su estudio');
+select throws_ok($$ select elegir_rol('cliente') $$, 'El rol ya fue elegido', 'no puede volver a cambiar de rol');
+select is((select count(*)::int from condiciones), 0, 'sin membresía no ve condiciones de otros estudios');
+select pg_temp.como_sistema();
+insert into suscripciones (perfil_id, plan_codigo, estado, periodo_hasta)
+  values ('00000000-0000-0000-0000-00000000000f', 'tatuador_estudio', 'activa', now() + interval '30 days');
+select pg_temp.como('00000000-0000-0000-0000-00000000000f');
+select is((select count(*)::int from condiciones), 1, 'con membresía combinada ve condiciones como tatuador');
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select throws_ok($$ select elegir_rol('tatuador_estudio') $$, 'El rol ya fue elegido', 'un cliente no puede pasar a tatuador con estudio');
 
 select * from finish();
 rollback;

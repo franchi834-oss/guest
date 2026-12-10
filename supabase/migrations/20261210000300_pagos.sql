@@ -154,17 +154,17 @@ create table public.recompensas_referido (
 create policy "ver condiciones" on public.condiciones for select using (
   public.es_admin()
   or public.gestiona_estudio((select estudio_id from public.publicaciones where id = publicacion_id))
-  or (public.mi_rol() = 'tatuador' and public.tiene_membresia())
+  or (public.tiene_rol('tatuador') and public.tiene_membresia())
 );
 
 -- Aprendiz: necesita membresía para postularse.
 create or replace function public.puede_postularse(p public.postulaciones) returns boolean
 language sql stable security definer set search_path = '' as $$
-  select case public.mi_rol()
-    when 'tatuador' then
+  select case
+    when public.tiene_rol('tatuador') then
       p.publicacion_id is not null
       or exists (select 1 from public.puestos where id = p.puesto_id and tipo = 'encargado')
-    when 'aprendiz' then
+    when public.tiene_rol('aprendiz') then
       public.tiene_membresia()
       and exists (select 1 from public.puestos where id = p.puesto_id and tipo = 'aprendiz')
     else false

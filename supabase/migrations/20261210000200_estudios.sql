@@ -172,11 +172,11 @@ $$;
 -- Aprendices: a puestos de aprendiz (con membresía; se completa en pagos.sql).
 create or replace function public.puede_postularse(p public.postulaciones) returns boolean
 language sql stable security definer set search_path = '' as $$
-  select case public.mi_rol()
-    when 'tatuador' then
+  select case
+    when public.tiene_rol('tatuador') then
       p.publicacion_id is not null
       or exists (select 1 from public.puestos where id = p.puesto_id and tipo = 'encargado')
-    when 'aprendiz' then
+    when public.tiene_rol('aprendiz') then
       exists (select 1 from public.puestos where id = p.puesto_id and tipo = 'aprendiz')
     else false
   end;
@@ -288,7 +288,7 @@ alter table public.medios enable row level security;
 
 create policy "estudios visibles" on public.estudios for select using (true);
 create policy "crear mi estudio" on public.estudios for insert
-  with check (dueño_id = auth.uid() and public.mi_rol() = 'estudio');
+  with check (dueño_id = auth.uid() and public.tiene_rol('estudio'));
 create policy "editar mi estudio" on public.estudios for update
   using (public.gestiona_estudio(id)) with check (public.gestiona_estudio(id));
 -- verificado_en y dueño_id no se pueden cambiar desde la app.

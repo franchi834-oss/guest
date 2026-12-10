@@ -258,7 +258,7 @@ alter table public.novedades enable row level security;
 create policy "mis turnos" on public.turnos for select
   using (cliente_id = auth.uid() or tatuador_id = auth.uid() or public.es_admin());
 create policy "pedir cotización" on public.turnos for insert
-  with check (cliente_id = auth.uid() and estado = 'cotizacion' and public.mi_rol() = 'cliente'
+  with check (cliente_id = auth.uid() and estado = 'cotizacion' and public.tiene_rol('cliente')
               and not public.hay_bloqueo(cliente_id, tatuador_id));
 create policy "tatuador edita turno" on public.turnos for update
   using (tatuador_id = auth.uid()) with check (tatuador_id = auth.uid());
@@ -307,7 +307,7 @@ revoke insert, update, delete on public.compras_contenido from anon, authenticat
 
 create policy "productos visibles" on public.productos for select using (activo or tienda_id = auth.uid());
 create policy "gestionar productos" on public.productos for all
-  using (tienda_id = auth.uid()) with check (tienda_id = auth.uid() and public.mi_rol() = 'tienda');
+  using (tienda_id = auth.uid()) with check (tienda_id = auth.uid() and public.tiene_rol('tienda'));
 
 create policy "mis pedidos" on public.pedidos for select
   using (comprador_id = auth.uid() or tienda_id = auth.uid() or public.es_admin());
@@ -325,7 +325,7 @@ create policy "expos visibles" on public.exposiciones for select
   using (estado <> 'borrador' or organizador_id = auth.uid());
 create policy "gestionar expos" on public.exposiciones for all
   using (organizador_id = auth.uid())
-  with check (organizador_id = auth.uid() and public.mi_rol() = 'organizador');
+  with check (organizador_id = auth.uid() and public.tiene_rol('organizador'));
 
 create policy "puestos expo visibles" on public.puestos_expo for select
   using (exists (select 1 from public.exposiciones e where e.id = exposicion_id));
@@ -339,7 +339,7 @@ create policy "ver postulaciones expo" on public.postulaciones_expo for select u
              where p.id = puesto_expo_id and e.organizador_id = auth.uid())
 );
 create policy "postularme a expo" on public.postulaciones_expo for insert
-  with check (tatuador_id = auth.uid() and estado = 'pendiente' and public.mi_rol() = 'tatuador');
+  with check (tatuador_id = auth.uid() and estado = 'pendiente' and public.tiene_rol('tatuador'));
 revoke update, delete on public.postulaciones_expo from anon, authenticated;
 
 create policy "marcas públicas" on public.marcas for select using (true);

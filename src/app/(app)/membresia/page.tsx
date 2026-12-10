@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { formatoArs, formatoUsd, usdAArs } from "@/lib/precios/conversion";
 import { cotizacionVigente } from "@/lib/precios/servidor";
 import { usuarioConRol } from "@/lib/usuario";
+import { puedeSumarOtraParte } from "@/lib/roles";
 
 export const metadata: Metadata = { title: "Membresía" };
 
@@ -10,7 +11,13 @@ const fechaCorta = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "lo
 export default async function Membresia() {
   const u = await usuarioConRol();
   const [{ data: planes }, cotizacion] = await Promise.all([
-    u.supabase.from("planes").select("codigo, nombre, precio_usd, permite_vender").eq("rol", u.rol).eq("activo", true).order("precio_usd"),
+    u.supabase
+      .from("planes")
+      .select("codigo, rol, nombre, precio_usd, permite_vender")
+      // Tatuadores y estudios ven también la membresía combinada.
+      .in("rol", puedeSumarOtraParte(u.rol) ? [u.rol, "tatuador_estudio"] : [u.rol])
+      .eq("activo", true)
+      .order("precio_usd"),
     cotizacionVigente().catch(() => null),
   ]);
 
@@ -39,6 +46,12 @@ export default async function Membresia() {
             </span>
           </div>
           {p.permite_vender && <p className="mute">Incluye vender seminarios, ebooks, videos y blogs.</p>}
+          {p.rol === "tatuador_estudio" && (
+            <p className="mute">
+              Para tatuadores que también tienen estudio: una sola cuenta y una sola membresía
+              {u.rol !== "tatuador_estudio" && " (tu cuenta pasa a ser de tatuador con estudio)"}.
+            </p>
+          )}
         </div>
       ))}
       {cotizacion && (
