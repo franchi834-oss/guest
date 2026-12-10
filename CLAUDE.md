@@ -61,6 +61,9 @@ src/app/bienvenida/   elección de rol (una sola vez)
 src/app/api/cron/     tareas programadas (Vercel Cron, protegidas con CRON_SECRET)
 src/lib/supabase/     clientes: navegador, servidor (con sesión), admin (sin RLS), tipos generados
 src/lib/precios/      conversión USD→ARS y cotización del dólar BNA
+src/lib/mercadopago/  API de Mercado Pago, firma de webhooks, estados de suscripción
+src/lib/membresias.ts suscribirse, sincronizar, registrar cobros, cancelar, ajuste mensual
+src/app/api/mercadopago/webhook/  notificaciones de Mercado Pago (verifican firma)
 src/lib/roles.ts      roles y secciones del menú por rol y etapa
 supabase/migrations/  esquema completo
 supabase/tests/       tests de reglas de acceso

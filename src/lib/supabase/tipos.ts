@@ -1085,17 +1085,23 @@ isOneToOne: true
                   ]
                 },"suscripciones": {
                   Row: {
-                    "actualizado_en": string,"creado_en": string,"estado": Database["public"]['Enums']["estado_suscripcion"],"id": string,"monto_ars_actual": number | null,"mp_preapproval_id": string | null,"perfil_id": string,"periodo_hasta": string | null,"plan_codigo": string
+                    "actualizado_en": string,"cancelada_en": string | null,"cotizacion_id": number | null,"cotizacion_venta": number | null,"creado_en": string,"estado": Database["public"]['Enums']["estado_suscripcion"],"id": string,"monto_actualizado_en": string | null,"monto_ars_actual": number | null,"monto_usd": number | null,"mp_init_point": string | null,"mp_preapproval_id": string | null,"perfil_id": string,"periodo_hasta": string | null,"plan_codigo": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "actualizado_en"?: string,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_suscripcion"],"id"?: string,"monto_ars_actual"?: number | null,"mp_preapproval_id"?: string | null,"perfil_id": string,"periodo_hasta"?: string | null,"plan_codigo": string
+                    "actualizado_en"?: string,"cancelada_en"?: string | null,"cotizacion_id"?: number | null,"cotizacion_venta"?: number | null,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_suscripcion"],"id"?: string,"monto_actualizado_en"?: string | null,"monto_ars_actual"?: number | null,"monto_usd"?: number | null,"mp_init_point"?: string | null,"mp_preapproval_id"?: string | null,"perfil_id": string,"periodo_hasta"?: string | null,"plan_codigo": string
                   }
                   Update: {
-                    "actualizado_en"?: string,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_suscripcion"],"id"?: string,"monto_ars_actual"?: number | null,"mp_preapproval_id"?: string | null,"perfil_id"?: string,"periodo_hasta"?: string | null,"plan_codigo"?: string
+                    "actualizado_en"?: string,"cancelada_en"?: string | null,"cotizacion_id"?: number | null,"cotizacion_venta"?: number | null,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_suscripcion"],"id"?: string,"monto_actualizado_en"?: string | null,"monto_ars_actual"?: number | null,"monto_usd"?: number | null,"mp_init_point"?: string | null,"mp_preapproval_id"?: string | null,"perfil_id"?: string,"periodo_hasta"?: string | null,"plan_codigo"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "suscripciones_cotizacion_id_fkey"
+      columns: ["cotizacion_id"]
+isOneToOne: false
+      referencedRelation: "cotizaciones"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "suscripciones_perfil_id_fkey"
       columns: ["perfil_id"]
 isOneToOne: false

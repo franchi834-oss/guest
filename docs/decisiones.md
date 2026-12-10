@@ -24,6 +24,7 @@ y anotar acá la nueva fecha y el motivo.
 | 2026-12-09 | **Precios que cargan los usuarios** (cursos, insumos, puestos de expo, turnos): cada uno elige USD o ARS. |
 | 2026-12-10 | **Membresía combinada tatuador + estudio:** USD 14 (5 + 9) y USD 21 con ventas (8 + 13). |
 | 2026-12-10 | **Comisiones en 0 %** sobre señas, pedidos de insumos, propinas e impulsos. Se mantienen cursos 2 % y puestos de expo 5 %. |
+| 2026-12-10 | **Cobro de membresías:** suscripción mensual de Mercado Pago en pesos. El monto se calcula al suscribirse y **se ajusta una vez por mes** al dólar BNA del día (la API de Mercado Pago permite cambiar el monto de una suscripción). Quien cancela conserva la membresía hasta el final del período pago; hay 3 días de gracia después de cada fecha de cobro. Para cambiar de plan hay que cancelar el actual. |
 | 2026-12-09 | **Proveedor de pagos: Mercado Pago.** Suscripciones para membresías; pagos divididos (marketplace) para el resto, así la plata no pasa por la app. |
 
 ## Técnicas
@@ -38,6 +39,7 @@ y anotar acá la nueva fecha y el motivo.
 ## Pendientes de decidir
 
 - **Pago protegido de la seña:** confirmar en la documentación de Mercado Pago cómo retener el dinero hasta el turno.
-- **Membresías:** confirmar que Mercado Pago permite actualizar el monto de una suscripción antes de cada cobro.
+- **Membresía combinada:** hoy es la suma exacta (USD 14 y 21). Se puede ofrecer con descuento si se quiere.
+- **Cambio de plan sin cancelar:** hoy hay que cancelar y volver a suscribirse.
 - **Verificación de identidad:** elegir proveedor con validación RENAPER.
 - **Legal:** términos, privacidad, registro de base de datos ante la AAIP, facturación electrónica (ARCA) con un contador.
