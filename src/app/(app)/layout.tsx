@@ -5,6 +5,8 @@ import { salir } from "@/app/(auth)/acciones";
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const u = await usuarioConRol();
+  const { data: bandeja } = await u.supabase.rpc("mi_bandeja");
+  const sinLeer = (bandeja ?? []).filter((c) => c.sin_leer).length;
   return (
     <div className="page">
       <BarraApp
@@ -14,6 +16,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         menu={seccionesDe(u.rol)}
         inferior={navegacionInferior(u.rol)}
         salir={salir}
+        sinLeer={sinLeer}
       />
       <main>{children}</main>
     </div>

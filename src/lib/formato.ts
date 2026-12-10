@@ -37,6 +37,7 @@ const fechaCorta = new Intl.DateTimeFormat("es-AR", {
 const hora = new Intl.DateTimeFormat("es-AR", {
   hour: "2-digit",
   minute: "2-digit",
+  hourCycle: "h23",
   timeZone: "America/Argentina/Buenos_Aires",
 });
 
