@@ -43,7 +43,7 @@ insert into public.planes (codigo, rol, nombre, precio_usd, permite_vender) valu
 -- Comisiones definidas en el prototipo: cursos 2 %, puestos de expo 5 %.
 -- El resto en 0 % por decisión del 2026-12-10 (ver docs/decisiones.md).
 insert into public.comisiones (tipo, pct) values
-  ('membresia', 0), ('seña', 0), ('curso', 2), ('puesto_expo', 5),
+  ('membresia', 0), ('sena', 0), ('curso', 2), ('puesto_expo', 5),
   ('pedido', 0), ('propina', 0), ('impulso', 0);
 
 insert into public.marcas (nombre) values

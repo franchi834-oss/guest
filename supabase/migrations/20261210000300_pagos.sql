@@ -8,7 +8,7 @@
 -- =====================================================================
 
 create type public.tipo_pago as enum
-  ('membresia', 'seña', 'curso', 'puesto_expo', 'pedido', 'propina', 'impulso');
+  ('membresia', 'sena', 'curso', 'puesto_expo', 'pedido', 'propina', 'impulso');
 create type public.estado_pago as enum
   ('pendiente', 'aprobado', 'retenido', 'liberado', 'rechazado', 'reembolsado', 'cancelado');
 create type public.estado_suscripcion as enum ('pendiente', 'activa', 'pausada', 'cancelada', 'vencida');
@@ -175,10 +175,10 @@ $$;
 create or replace function public.limite_galeria() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
-  dueño uuid := coalesce(new.perfil_id, (select dueño_id from public.estudios where id = new.estudio_id));
+  dueno uuid := coalesce(new.perfil_id, (select dueno_id from public.estudios where id = new.estudio_id));
   cantidad int;
 begin
-  if public.tiene_membresia(dueño) then return new; end if;
+  if public.tiene_membresia(dueno) then return new; end if;
   select count(*) into cantidad from public.medios
     where (new.perfil_id is not null and perfil_id = new.perfil_id)
        or (new.estudio_id is not null and estudio_id = new.estudio_id);

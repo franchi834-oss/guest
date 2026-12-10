@@ -311,14 +311,14 @@ isOneToOne: false
                   ]
                 },"estudios": {
                   Row: {
-                    "acc_baño": boolean,"acc_rampa": boolean,"actualizado_en": string,"ciudad_id": number | null,"creado_en": string,"descripcion": string,"direccion": string | null,"dueño_id": string,"estilos": (string)[],"id": string,"instagram": string | null,"nombre": string,"seg_area_separada": boolean,"seg_autoclave": boolean,"seg_descartables": boolean,"seg_licencia": boolean,"seg_residuos": boolean,"solo_verificados": boolean,"ubicacion": unknown,"verificado_en": string | null
+                    "acc_bano": boolean,"acc_rampa": boolean,"actualizado_en": string,"ciudad_id": number | null,"creado_en": string,"descripcion": string,"direccion": string | null,"dueno_id": string,"estilos": (string)[],"id": string,"instagram": string | null,"nombre": string,"seg_area_separada": boolean,"seg_autoclave": boolean,"seg_descartables": boolean,"seg_licencia": boolean,"seg_residuos": boolean,"solo_verificados": boolean,"ubicacion": unknown,"verificado_en": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "acc_baño"?: boolean,"acc_rampa"?: boolean,"actualizado_en"?: string,"ciudad_id"?: number | null,"creado_en"?: string,"descripcion"?: string,"direccion"?: string | null,"dueño_id": string,"estilos"?: (string)[],"id"?: string,"instagram"?: string | null,"nombre": string,"seg_area_separada"?: boolean,"seg_autoclave"?: boolean,"seg_descartables"?: boolean,"seg_licencia"?: boolean,"seg_residuos"?: boolean,"solo_verificados"?: boolean,"ubicacion"?: unknown,"verificado_en"?: string | null
+                    "acc_bano"?: boolean,"acc_rampa"?: boolean,"actualizado_en"?: string,"ciudad_id"?: number | null,"creado_en"?: string,"descripcion"?: string,"direccion"?: string | null,"dueno_id": string,"estilos"?: (string)[],"id"?: string,"instagram"?: string | null,"nombre": string,"seg_area_separada"?: boolean,"seg_autoclave"?: boolean,"seg_descartables"?: boolean,"seg_licencia"?: boolean,"seg_residuos"?: boolean,"solo_verificados"?: boolean,"ubicacion"?: unknown,"verificado_en"?: string | null
                   }
                   Update: {
-                    "acc_baño"?: boolean,"acc_rampa"?: boolean,"actualizado_en"?: string,"ciudad_id"?: number | null,"creado_en"?: string,"descripcion"?: string,"direccion"?: string | null,"dueño_id"?: string,"estilos"?: (string)[],"id"?: string,"instagram"?: string | null,"nombre"?: string,"seg_area_separada"?: boolean,"seg_autoclave"?: boolean,"seg_descartables"?: boolean,"seg_licencia"?: boolean,"seg_residuos"?: boolean,"solo_verificados"?: boolean,"ubicacion"?: unknown,"verificado_en"?: string | null
+                    "acc_bano"?: boolean,"acc_rampa"?: boolean,"actualizado_en"?: string,"ciudad_id"?: number | null,"creado_en"?: string,"descripcion"?: string,"direccion"?: string | null,"dueno_id"?: string,"estilos"?: (string)[],"id"?: string,"instagram"?: string | null,"nombre"?: string,"seg_area_separada"?: boolean,"seg_autoclave"?: boolean,"seg_descartables"?: boolean,"seg_licencia"?: boolean,"seg_residuos"?: boolean,"solo_verificados"?: boolean,"ubicacion"?: unknown,"verificado_en"?: string | null
                   }
                   Relationships: [
                     {
@@ -328,8 +328,8 @@ isOneToOne: false
       referencedRelation: "ciudades"
       referencedColumns: ["id"]
     },{
-      foreignKeyName: "estudios_dueño_id_fkey"
-      columns: ["dueño_id"]
+      foreignKeyName: "estudios_dueno_id_fkey"
+      columns: ["dueno_id"]
 isOneToOne: false
       referencedRelation: "perfiles"
       referencedColumns: ["id"]
@@ -1039,7 +1039,7 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"reseñas": {
+                },"resenas": {
                   Row: {
                     "autor_id": string,"comentario": string,"creado_en": string,"estudio_id": string | null,"id": string,"postulacion_id": string | null,"puntajes": NonNullable<Json>,"tatuador_id": string | null,"turno_id": string | null
                   }
@@ -1052,31 +1052,31 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
-      foreignKeyName: "reseñas_autor_id_fkey"
+      foreignKeyName: "resenas_autor_id_fkey"
       columns: ["autor_id"]
 isOneToOne: false
       referencedRelation: "perfiles"
       referencedColumns: ["id"]
     },{
-      foreignKeyName: "reseñas_estudio_id_fkey"
+      foreignKeyName: "resenas_estudio_id_fkey"
       columns: ["estudio_id"]
 isOneToOne: false
       referencedRelation: "estudios"
       referencedColumns: ["id"]
     },{
-      foreignKeyName: "reseñas_postulacion_id_fkey"
+      foreignKeyName: "resenas_postulacion_id_fkey"
       columns: ["postulacion_id"]
 isOneToOne: true
       referencedRelation: "postulaciones"
       referencedColumns: ["id"]
     },{
-      foreignKeyName: "reseñas_tatuador_id_fkey"
+      foreignKeyName: "resenas_tatuador_id_fkey"
       columns: ["tatuador_id"]
 isOneToOne: false
       referencedRelation: "perfiles"
       referencedColumns: ["id"]
     },{
-      foreignKeyName: "reseñas_turno_fk"
+      foreignKeyName: "resenas_turno_fk"
       columns: ["turno_id"]
 isOneToOne: true
       referencedRelation: "turnos"
@@ -1085,17 +1085,23 @@ isOneToOne: true
                   ]
                 },"suscripciones": {
                   Row: {
-                    "actualizado_en": string,"creado_en": string,"estado": Database["public"]['Enums']["estado_suscripcion"],"id": string,"monto_ars_actual": number | null,"mp_preapproval_id": string | null,"perfil_id": string,"periodo_hasta": string | null,"plan_codigo": string
+                    "actualizado_en": string,"cancelada_en": string | null,"cotizacion_id": number | null,"cotizacion_venta": number | null,"creado_en": string,"estado": Database["public"]['Enums']["estado_suscripcion"],"id": string,"monto_actualizado_en": string | null,"monto_ars_actual": number | null,"monto_usd": number | null,"mp_init_point": string | null,"mp_preapproval_id": string | null,"perfil_id": string,"periodo_hasta": string | null,"plan_codigo": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "actualizado_en"?: string,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_suscripcion"],"id"?: string,"monto_ars_actual"?: number | null,"mp_preapproval_id"?: string | null,"perfil_id": string,"periodo_hasta"?: string | null,"plan_codigo": string
+                    "actualizado_en"?: string,"cancelada_en"?: string | null,"cotizacion_id"?: number | null,"cotizacion_venta"?: number | null,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_suscripcion"],"id"?: string,"monto_actualizado_en"?: string | null,"monto_ars_actual"?: number | null,"monto_usd"?: number | null,"mp_init_point"?: string | null,"mp_preapproval_id"?: string | null,"perfil_id": string,"periodo_hasta"?: string | null,"plan_codigo": string
                   }
                   Update: {
-                    "actualizado_en"?: string,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_suscripcion"],"id"?: string,"monto_ars_actual"?: number | null,"mp_preapproval_id"?: string | null,"perfil_id"?: string,"periodo_hasta"?: string | null,"plan_codigo"?: string
+                    "actualizado_en"?: string,"cancelada_en"?: string | null,"cotizacion_id"?: number | null,"cotizacion_venta"?: number | null,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_suscripcion"],"id"?: string,"monto_actualizado_en"?: string | null,"monto_ars_actual"?: number | null,"monto_usd"?: number | null,"mp_init_point"?: string | null,"mp_preapproval_id"?: string | null,"perfil_id"?: string,"periodo_hasta"?: string | null,"plan_codigo"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "suscripciones_cotizacion_id_fkey"
+      columns: ["cotizacion_id"]
+isOneToOne: false
+      referencedRelation: "cotizaciones"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "suscripciones_perfil_id_fkey"
       columns: ["perfil_id"]
 isOneToOne: false
@@ -1111,14 +1117,14 @@ isOneToOne: false
                   ]
                 },"turnos": {
                   Row: {
-                    "actualizado_en": string,"cancelacion_horas": number,"cliente_id": string,"creado_en": string,"descripcion": string,"duracion_min": number | null,"estado": Database["public"]['Enums']["estado_turno"],"estudio_id": string | null,"id": string,"inicio": string | null,"moneda": Database["public"]['Enums']["moneda"],"notas_tatuador": string,"pago_seña_id": string | null,"precio": number | null,"seña_pct": number,"tatuador_id": string
+                    "actualizado_en": string,"cancelacion_horas": number,"cliente_id": string,"creado_en": string,"descripcion": string,"duracion_min": number | null,"estado": Database["public"]['Enums']["estado_turno"],"estudio_id": string | null,"id": string,"inicio": string | null,"moneda": Database["public"]['Enums']["moneda"],"notas_tatuador": string,"pago_sena_id": string | null,"precio": number | null,"sena_pct": number,"tatuador_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "actualizado_en"?: string,"cancelacion_horas"?: number,"cliente_id": string,"creado_en"?: string,"descripcion"?: string,"duracion_min"?: number | null,"estado"?: Database["public"]['Enums']["estado_turno"],"estudio_id"?: string | null,"id"?: string,"inicio"?: string | null,"moneda"?: Database["public"]['Enums']["moneda"],"notas_tatuador"?: string,"pago_seña_id"?: string | null,"precio"?: number | null,"seña_pct"?: number,"tatuador_id": string
+                    "actualizado_en"?: string,"cancelacion_horas"?: number,"cliente_id": string,"creado_en"?: string,"descripcion"?: string,"duracion_min"?: number | null,"estado"?: Database["public"]['Enums']["estado_turno"],"estudio_id"?: string | null,"id"?: string,"inicio"?: string | null,"moneda"?: Database["public"]['Enums']["moneda"],"notas_tatuador"?: string,"pago_sena_id"?: string | null,"precio"?: number | null,"sena_pct"?: number,"tatuador_id": string
                   }
                   Update: {
-                    "actualizado_en"?: string,"cancelacion_horas"?: number,"cliente_id"?: string,"creado_en"?: string,"descripcion"?: string,"duracion_min"?: number | null,"estado"?: Database["public"]['Enums']["estado_turno"],"estudio_id"?: string | null,"id"?: string,"inicio"?: string | null,"moneda"?: Database["public"]['Enums']["moneda"],"notas_tatuador"?: string,"pago_seña_id"?: string | null,"precio"?: number | null,"seña_pct"?: number,"tatuador_id"?: string
+                    "actualizado_en"?: string,"cancelacion_horas"?: number,"cliente_id"?: string,"creado_en"?: string,"descripcion"?: string,"duracion_min"?: number | null,"estado"?: Database["public"]['Enums']["estado_turno"],"estudio_id"?: string | null,"id"?: string,"inicio"?: string | null,"moneda"?: Database["public"]['Enums']["moneda"],"notas_tatuador"?: string,"pago_sena_id"?: string | null,"precio"?: number | null,"sena_pct"?: number,"tatuador_id"?: string
                   }
                   Relationships: [
                     {
@@ -1134,8 +1140,8 @@ isOneToOne: false
       referencedRelation: "estudios"
       referencedColumns: ["id"]
     },{
-      foreignKeyName: "turnos_pago_seña_id_fkey"
-      columns: ["pago_seña_id"]
+      foreignKeyName: "turnos_pago_sena_id_fkey"
+      columns: ["pago_sena_id"]
 isOneToOne: false
       referencedRelation: "pagos"
       referencedColumns: ["id"]
@@ -1170,7 +1176,35 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "puntajes_estudios": {
+                  Row: {
+                    "cantidad": number | null,"estudio_id": string | null,"promedio": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "resenas_estudio_id_fkey"
+      columns: ["estudio_id"]
+isOneToOne: false
+      referencedRelation: "estudios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"puntajes_tatuadores": {
+                  Row: {
+                    "cantidad": number | null,"promedio": number | null,"tatuador_id": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "resenas_tatuador_id_fkey"
+      columns: ["tatuador_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Functions: {
             "abrir_conversacion":
@@ -1200,6 +1234,11 @@ isOneToOne: false
 "integra_estudio":
 { Args: { "e": string }; Returns: boolean
                            },
+"mi_bandeja":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "conversacion_id": string,"otro_avatar": string,"otro_id": string,"otro_nombre": string,"sin_leer": boolean,"ultimo_en": string,"ultimo_es_mio": boolean,"ultimo_texto": string
+            }[]
+                           },
 "mi_rol":
 { Args: Record<PropertyKey, never>; Returns: Database["public"]['Enums']["rol"]
                            },
@@ -1208,6 +1247,9 @@ isOneToOne: false
                            },
 "participa":
 { Args: { "c": string }; Returns: boolean
+                           },
+"puede_escribir_archivo":
+{ Args: { "bucket": string,"ruta": string }; Returns: boolean
                            },
 "puede_postularse":
 { Args: { "p": Omit<Database["public"]['Tables']["postulaciones"]['Row'], Database["public"]['Tables']["postulaciones"]['ComputedFields']> }; Returns: boolean
@@ -1223,7 +1265,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "estado_pago": "pendiente"|"aprobado"|"retenido"|"liberado"|"rechazado"|"reembolsado"|"cancelado","estado_postulacion": "pendiente"|"preaprobada"|"confirmada"|"rechazada"|"retirada"|"completada","estado_publicacion": "borrador"|"publicada"|"cerrada","estado_suscripcion": "pendiente"|"activa"|"pausada"|"cancelada"|"vencida","estado_turno": "cotizacion"|"reservado"|"confirmado"|"realizado"|"cancelado"|"disputa","moneda": "USD"|"ARS","rol": "tatuador"|"estudio"|"tatuador_estudio"|"cliente"|"aprendiz"|"tienda"|"organizador","rol_equipo": "dueño"|"admin"|"tatuador"|"encargado"|"aprendiz","tipo_contenido": "seminario_pago"|"seminario_gratis"|"ebook"|"video"|"blog","tipo_pago": "membresia"|"seña"|"curso"|"puesto_expo"|"pedido"|"propina"|"impulso","tipo_publicacion": "guest"|"residencia","tipo_puesto": "encargado"|"aprendiz"
+            "estado_pago": "pendiente"|"aprobado"|"retenido"|"liberado"|"rechazado"|"reembolsado"|"cancelado","estado_postulacion": "pendiente"|"preaprobada"|"confirmada"|"rechazada"|"retirada"|"completada","estado_publicacion": "borrador"|"publicada"|"cerrada","estado_suscripcion": "pendiente"|"activa"|"pausada"|"cancelada"|"vencida","estado_turno": "cotizacion"|"reservado"|"confirmado"|"realizado"|"cancelado"|"disputa","moneda": "USD"|"ARS","rol": "tatuador"|"estudio"|"tatuador_estudio"|"cliente"|"aprendiz"|"tienda"|"organizador","rol_equipo": "dueno"|"admin"|"tatuador"|"encargado"|"aprendiz","tipo_contenido": "seminario_pago"|"seminario_gratis"|"ebook"|"video"|"blog","tipo_pago": "membresia"|"sena"|"curso"|"puesto_expo"|"pedido"|"propina"|"impulso","tipo_publicacion": "guest"|"residencia","tipo_puesto": "encargado"|"aprendiz"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1343,7 +1385,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "estado_pago": ["pendiente", "aprobado", "retenido", "liberado", "rechazado", "reembolsado", "cancelado"],"estado_postulacion": ["pendiente", "preaprobada", "confirmada", "rechazada", "retirada", "completada"],"estado_publicacion": ["borrador", "publicada", "cerrada"],"estado_suscripcion": ["pendiente", "activa", "pausada", "cancelada", "vencida"],"estado_turno": ["cotizacion", "reservado", "confirmado", "realizado", "cancelado", "disputa"],"moneda": ["USD", "ARS"],"rol": ["tatuador", "estudio", "tatuador_estudio", "cliente", "aprendiz", "tienda", "organizador"],"rol_equipo": ["dueño", "admin", "tatuador", "encargado", "aprendiz"],"tipo_contenido": ["seminario_pago", "seminario_gratis", "ebook", "video", "blog"],"tipo_pago": ["membresia", "seña", "curso", "puesto_expo", "pedido", "propina", "impulso"],"tipo_publicacion": ["guest", "residencia"],"tipo_puesto": ["encargado", "aprendiz"]
+            "estado_pago": ["pendiente", "aprobado", "retenido", "liberado", "rechazado", "reembolsado", "cancelado"],"estado_postulacion": ["pendiente", "preaprobada", "confirmada", "rechazada", "retirada", "completada"],"estado_publicacion": ["borrador", "publicada", "cerrada"],"estado_suscripcion": ["pendiente", "activa", "pausada", "cancelada", "vencida"],"estado_turno": ["cotizacion", "reservado", "confirmado", "realizado", "cancelado", "disputa"],"moneda": ["USD", "ARS"],"rol": ["tatuador", "estudio", "tatuador_estudio", "cliente", "aprendiz", "tienda", "organizador"],"rol_equipo": ["dueno", "admin", "tatuador", "encargado", "aprendiz"],"tipo_contenido": ["seminario_pago", "seminario_gratis", "ebook", "video", "blog"],"tipo_pago": ["membresia", "sena", "curso", "puesto_expo", "pedido", "propina", "impulso"],"tipo_publicacion": ["guest", "residencia"],"tipo_puesto": ["encargado", "aprendiz"]
           }
         }
 } as const

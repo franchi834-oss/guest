@@ -12,6 +12,7 @@ type Props = {
   menu: Seccion[];
   inferior: Seccion[];
   salir: () => Promise<void>;
+  sinLeer: number;
 };
 
 function activa(ruta: string, actual: string) {
@@ -19,7 +20,7 @@ function activa(ruta: string, actual: string) {
 }
 
 /** Barra superior, menú lateral y navegación inferior, como en el prototipo. */
-export function BarraApp({ nombre, rolNombre, esMiembro, menu, inferior, salir }: Props) {
+export function BarraApp({ nombre, rolNombre, esMiembro, menu, inferior, salir, sinLeer }: Props) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
 
@@ -41,7 +42,7 @@ export function BarraApp({ nombre, rolNombre, esMiembro, menu, inferior, salir }
             aria-expanded={abierto}
             onClick={() => setAbierto(true)}
           >
-            ☰
+            ☰{sinLeer > 0 && <span className="badge on" style={{ marginLeft: 4 }}>{sinLeer}</span>}
           </button>
           <h1>Guest</h1>
         </div>
@@ -58,6 +59,7 @@ export function BarraApp({ nombre, rolNombre, esMiembro, menu, inferior, salir }
             {menu.map((s) => (
               <Link key={s.ruta} href={s.ruta} className="mi" onClick={() => setAbierto(false)} aria-current={activa(s.ruta, ruta) ? "page" : undefined}>
                 {s.nombre}
+                {s.ruta === "/mensajes" && sinLeer > 0 && <span className="badge on" style={{ marginLeft: 8 }}>{sinLeer}</span>}
               </Link>
             ))}
             <form action={salir}>
@@ -72,6 +74,7 @@ export function BarraApp({ nombre, rolNombre, esMiembro, menu, inferior, salir }
           {inferior.map((s) => (
             <Link key={s.ruta} href={s.ruta} aria-current={activa(s.ruta, ruta) ? "page" : undefined}>
               {s.nombre}
+              {s.ruta === "/mensajes" && sinLeer > 0 && <span className="badge on" style={{ marginLeft: 6 }}>{sinLeer}</span>}
             </Link>
           ))}
         </div>

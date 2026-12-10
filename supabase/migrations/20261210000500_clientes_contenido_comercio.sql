@@ -22,10 +22,10 @@ create table public.turnos (
   duracion_min int check (duracion_min between 15 and 720),
   precio numeric(12,2) check (precio >= 0),
   moneda public.moneda not null default 'USD',
-  seña_pct numeric(5,2) not null default 30 check (seña_pct between 0 and 100),
+  sena_pct numeric(5,2) not null default 30 check (sena_pct between 0 and 100),
   cancelacion_horas int not null default 48 check (cancelacion_horas >= 0),
   estado public.estado_turno not null default 'cotizacion',
-  pago_seña_id uuid references public.pagos(id),
+  pago_sena_id uuid references public.pagos(id),
   notas_tatuador text not null default '',
   creado_en timestamptz not null default now(),
   actualizado_en timestamptz not null default now(),
@@ -36,11 +36,11 @@ create index on public.turnos (tatuador_id, inicio);
 create trigger turnos_actualizado before update on public.turnos
   for each row execute function public.tocar_actualizado();
 
-alter table public.reseñas
-  add constraint reseñas_turno_fk foreign key (turno_id) references public.turnos(id) on delete set null;
+alter table public.resenas
+  add constraint resenas_turno_fk foreign key (turno_id) references public.turnos(id) on delete set null;
 
 -- Reseña de cliente: solo con un turno realizado propio.
-create or replace function public.validar_reseña_estadia() returns trigger
+create or replace function public.validar_resena_estadia() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   p public.postulaciones;
@@ -263,7 +263,7 @@ create policy "pedir cotización" on public.turnos for insert
 create policy "tatuador edita turno" on public.turnos for update
   using (tatuador_id = auth.uid()) with check (tatuador_id = auth.uid());
 revoke update, delete on public.turnos from anon, authenticated;
-grant update (inicio, duracion_min, precio, moneda, seña_pct, cancelacion_horas, notas_tatuador)
+grant update (inicio, duracion_min, precio, moneda, sena_pct, cancelacion_horas, notas_tatuador)
   on public.turnos to authenticated;
 
 create policy "ver ficha" on public.fichas_salud for select using (
