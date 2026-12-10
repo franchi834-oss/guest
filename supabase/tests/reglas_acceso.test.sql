@@ -53,12 +53,12 @@ select pg_temp.como('00000000-0000-0000-0000-00000000000e'); select elegir_rol('
 
 -- 5. Un tatuador no puede crear un estudio
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
-select throws_ok($$ insert into estudios (dueño_id, nombre) values (auth.uid(), 'Trucho') $$,
+select throws_ok($$ insert into estudios (dueno_id, nombre) values (auth.uid(), 'Trucho') $$,
   '42501', null, 'solo el rol estudio crea estudios');
 
 -- El estudio crea su estudio, una publicación y sus condiciones
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
-insert into estudios (id, dueño_id, nombre) values ('10000000-0000-0000-0000-000000000001', auth.uid(), 'Tinta Norte');
+insert into estudios (id, dueno_id, nombre) values ('10000000-0000-0000-0000-000000000001', auth.uid(), 'Tinta Norte');
 insert into publicaciones (id, estudio_id, tipo, estado)
   values ('20000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'guest', 'publicada');
 insert into condiciones (publicacion_id, comision_pct) values ('20000000-0000-0000-0000-000000000001', 30);
@@ -67,7 +67,7 @@ insert into puestos (id, estudio_id, tipo, titulo, estado)
 
 -- 6. El dueño quedó en el equipo
 select is((select rol::text from equipo where estudio_id = '10000000-0000-0000-0000-000000000001'),
-  'dueño', 'el dueño queda en el equipo');
+  'dueno', 'el dueño queda en el equipo');
 
 -- 7. El estudio ve sus condiciones
 select is((select count(*)::int from condiciones), 1, 'el estudio ve sus condiciones');
@@ -104,7 +104,7 @@ select is((select count(*)::int from postulaciones), 0, 'las postulaciones ajena
 
 -- 15. No se puede reseñar sin estadía completada
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
-select throws_ok($$ insert into reseñas (autor_id, postulacion_id, puntajes)
+select throws_ok($$ insert into resenas (autor_id, postulacion_id, puntajes)
   values (auth.uid(), '40000000-0000-0000-0000-000000000001', '{"experiencia":5}') $$,
   'Solo podés reseñar después de una estadía completada', 'sin estadía completada no hay reseña');
 
@@ -116,7 +116,7 @@ select cambiar_estado_postulacion('40000000-0000-0000-0000-000000000001', 'confi
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 select cambiar_estado_postulacion('40000000-0000-0000-0000-000000000001', 'completada');
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
-select lives_ok($$ insert into reseñas (autor_id, postulacion_id, puntajes)
+select lives_ok($$ insert into resenas (autor_id, postulacion_id, puntajes)
   values (auth.uid(), '40000000-0000-0000-0000-000000000001', '{"experiencia":5}') $$,
   'reseña después de estadía completada');
 
@@ -155,7 +155,7 @@ select throws_ok($$ select * from cuentas_mp $$, '42501', null, 'tokens de Merca
 select pg_temp.como('00000000-0000-0000-0000-00000000000f');
 select elegir_rol('tatuador');
 select lives_ok($$ select elegir_rol('tatuador_estudio') $$, 'un tatuador puede sumar su estudio');
-select lives_ok($$ insert into estudios (dueño_id, nombre) values (auth.uid(), 'Mi Estudio') $$,
+select lives_ok($$ insert into estudios (dueno_id, nombre) values (auth.uid(), 'Mi Estudio') $$,
   'tatuador con estudio crea su estudio');
 select throws_ok($$ select elegir_rol('cliente') $$, 'El rol ya fue elegido', 'no puede volver a cambiar de rol');
 select is((select count(*)::int from condiciones), 0, 'sin membresía no ve condiciones de otros estudios');

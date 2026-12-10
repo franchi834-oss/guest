@@ -33,11 +33,11 @@ select throws_ok($$ insert into medios (perfil_id, tipo, ruta)
 
 -- El estudio sube a la carpeta de su estudio
 select pg_temp.como('00000000-0000-0000-0000-0000000000a1');
-insert into estudios (id, dueño_id, nombre) values ('10000000-0000-0000-0000-0000000000a1', auth.uid(), 'Uno');
+insert into estudios (id, dueno_id, nombre) values ('10000000-0000-0000-0000-0000000000a1', auth.uid(), 'Uno');
 select lives_ok($$ insert into storage.objects (bucket_id, name, owner_id)
   values ('galeria', 'estudios/10000000-0000-0000-0000-0000000000a1/local.jpg', auth.uid()::text) $$,
   'el estudio sube a su carpeta');
-select throws_ok($$ insert into estudios (dueño_id, nombre) values (auth.uid(), 'Dos') $$,
+select throws_ok($$ insert into estudios (dueno_id, nombre) values (auth.uid(), 'Dos') $$,
   '23505', null, 'un estudio por cuenta');
 
 -- Bandeja

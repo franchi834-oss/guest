@@ -103,17 +103,17 @@ grant execute on function public.mi_bandeja() to authenticated;
 -- ---------------------------------------------------------------------
 
 -- Un estudio por cuenta (como en el prototipo).
-create unique index un_estudio_por_dueño on public.estudios (dueño_id);
+create unique index un_estudio_por_dueno on public.estudios (dueno_id);
 
 -- Promedio de reseñas por estudio y por tatuador (para los listados).
 create or replace view public.puntajes_estudios with (security_invoker = true) as
   select estudio_id,
          count(*)::int as cantidad,
          round(avg((select avg(v::numeric) from jsonb_each_text(puntajes) as x(k, v))), 1) as promedio
-  from public.reseñas where estudio_id is not null group by estudio_id;
+  from public.resenas where estudio_id is not null group by estudio_id;
 
 create or replace view public.puntajes_tatuadores with (security_invoker = true) as
   select tatuador_id,
          count(*)::int as cantidad,
          round(avg((select avg(v::numeric) from jsonb_each_text(puntajes) as x(k, v))), 1) as promedio
-  from public.reseñas where tatuador_id is not null group by tatuador_id;
+  from public.resenas where tatuador_id is not null group by tatuador_id;

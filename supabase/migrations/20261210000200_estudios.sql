@@ -3,7 +3,7 @@
 -- reseñas y galerías
 -- =====================================================================
 
-create type public.rol_equipo as enum ('dueño', 'admin', 'tatuador', 'encargado', 'aprendiz');
+create type public.rol_equipo as enum ('dueno', 'admin', 'tatuador', 'encargado', 'aprendiz');
 create type public.tipo_publicacion as enum ('guest', 'residencia');
 create type public.estado_publicacion as enum ('borrador', 'publicada', 'cerrada');
 create type public.tipo_puesto as enum ('encargado', 'aprendiz');
@@ -15,7 +15,7 @@ create type public.estado_postulacion as enum
 -- ---------------------------------------------------------------------
 create table public.estudios (
   id uuid primary key default gen_random_uuid(),
-  dueño_id uuid not null references public.perfiles(id) on delete restrict,
+  dueno_id uuid not null references public.perfiles(id) on delete restrict,
   nombre text not null check (char_length(nombre) between 2 and 80),
   descripcion text not null default '' check (char_length(descripcion) <= 3000),
   ciudad_id bigint references public.ciudades(id),
@@ -31,7 +31,7 @@ create table public.estudios (
   seg_licencia boolean not null default false,
   -- Accesibilidad
   acc_rampa boolean not null default false,
-  acc_baño boolean not null default false,
+  acc_bano boolean not null default false,
   verificado_en timestamptz,
   solo_verificados boolean not null default false,
   creado_en timestamptz not null default now(),
@@ -55,20 +55,20 @@ create table public.equipo (
 create index on public.equipo (perfil_id);
 
 -- El dueño queda como integrante automáticamente.
-create or replace function public.estudio_agregar_dueño() returns trigger
+create or replace function public.estudio_agregar_dueno() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.equipo (estudio_id, perfil_id, rol) values (new.id, new.dueño_id, 'dueño');
+  insert into public.equipo (estudio_id, perfil_id, rol) values (new.id, new.dueno_id, 'dueno');
   return new;
 end $$;
 create trigger al_crear_estudio after insert on public.estudios
-  for each row execute function public.estudio_agregar_dueño();
+  for each row execute function public.estudio_agregar_dueno();
 
 create or replace function public.gestiona_estudio(e uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (
     select 1 from public.equipo
-    where estudio_id = e and perfil_id = auth.uid() and rol in ('dueño', 'admin')
+    where estudio_id = e and perfil_id = auth.uid() and rol in ('dueno', 'admin')
   );
 $$;
 
@@ -223,7 +223,7 @@ create trigger al_crear_postulacion after insert on public.postulaciones
 -- Un tatuador reseña un estudio después de una estadía completada.
 -- Un cliente reseña al tatuador/estudio después de un turno (ver clientes.sql).
 -- ---------------------------------------------------------------------
-create table public.reseñas (
+create table public.resenas (
   id uuid primary key default gen_random_uuid(),
   autor_id uuid not null references public.perfiles(id) on delete cascade,
   estudio_id uuid references public.estudios(id) on delete cascade,
@@ -236,11 +236,11 @@ create table public.reseñas (
   check (estudio_id is not null or tatuador_id is not null),
   check ((postulacion_id is null) <> (turno_id is null))
 );
-create index on public.reseñas (estudio_id);
-create index on public.reseñas (tatuador_id);
+create index on public.resenas (estudio_id);
+create index on public.resenas (tatuador_id);
 
 -- Solo se puede reseñar con una estadía completada propia.
-create or replace function public.validar_reseña_estadia() returns trigger
+create or replace function public.validar_resena_estadia() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare p public.postulaciones;
 begin
@@ -253,8 +253,8 @@ begin
   new.tatuador_id := null;
   return new;
 end $$;
-create trigger antes_de_reseñar before insert on public.reseñas
-  for each row execute function public.validar_reseña_estadia();
+create trigger antes_de_resenar before insert on public.resenas
+  for each row execute function public.validar_resena_estadia();
 
 -- ---------------------------------------------------------------------
 -- Galería (fotos y videos). Sin membresía: hasta 5.
@@ -283,27 +283,27 @@ alter table public.condiciones enable row level security;
 alter table public.puestos enable row level security;
 alter table public.postulaciones enable row level security;
 alter table public.postulacion_eventos enable row level security;
-alter table public.reseñas enable row level security;
+alter table public.resenas enable row level security;
 alter table public.medios enable row level security;
 
 create policy "estudios visibles" on public.estudios for select using (true);
 create policy "crear mi estudio" on public.estudios for insert
-  with check (dueño_id = auth.uid() and public.tiene_rol('estudio'));
+  with check (dueno_id = auth.uid() and public.tiene_rol('estudio'));
 create policy "editar mi estudio" on public.estudios for update
   using (public.gestiona_estudio(id)) with check (public.gestiona_estudio(id));
--- verificado_en y dueño_id no se pueden cambiar desde la app.
+-- verificado_en y dueno_id no se pueden cambiar desde la app.
 revoke update on public.estudios from anon, authenticated;
 grant update (nombre, descripcion, ciudad_id, direccion, ubicacion, instagram, estilos,
               seg_autoclave, seg_descartables, seg_area_separada, seg_residuos, seg_licencia,
-              acc_rampa, acc_baño, solo_verificados)
+              acc_rampa, acc_bano, solo_verificados)
   on public.estudios to authenticated;
 
 create policy "equipo visible" on public.equipo for select using (true);
 create policy "gestionar equipo" on public.equipo for all
-  using (public.gestiona_estudio(estudio_id) and rol <> 'dueño')
-  with check (public.gestiona_estudio(estudio_id) and rol <> 'dueño');
+  using (public.gestiona_estudio(estudio_id) and rol <> 'dueno')
+  with check (public.gestiona_estudio(estudio_id) and rol <> 'dueno');
 create policy "salir del equipo" on public.equipo for delete
-  using (perfil_id = auth.uid() and rol <> 'dueño');
+  using (perfil_id = auth.uid() and rol <> 'dueno');
 
 create policy "publicaciones visibles" on public.publicaciones for select
   using (estado <> 'borrador' or public.integra_estudio(estudio_id));
@@ -331,9 +331,9 @@ create policy "ver historial" on public.postulacion_eventos for select
   using (exists (select 1 from public.postulaciones p where p.id = postulacion_id));
 revoke insert, update, delete on public.postulacion_eventos from anon, authenticated;
 
-create policy "reseñas visibles" on public.reseñas for select using (true);
-create policy "reseñar" on public.reseñas for insert with check (autor_id = auth.uid());
-revoke update, delete on public.reseñas from anon, authenticated;
+create policy "reseñas visibles" on public.resenas for select using (true);
+create policy "reseñar" on public.resenas for insert with check (autor_id = auth.uid());
+revoke update, delete on public.resenas from anon, authenticated;
 
 create policy "medios visibles" on public.medios for select using (true);
 create policy "mis medios" on public.medios for all

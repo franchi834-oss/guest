@@ -45,7 +45,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build   # lo mismo que corre CI
   (las tablas de pagos no aceptan escrituras desde la app). Montos en centavos enteros en TS;
   `numeric` en SQL. Usar `src/lib/precios/` para convertir USD→ARS: nunca a mano.
 - **Migraciones:** nunca editar una migración ya mergeada en `main`; crear una nueva.
-- Nombres de tablas, columnas y funciones en castellano, sin abreviar.
+- Nombres de tablas, columnas y funciones en castellano, sin abreviar y **sin ñ ni tildes** (`dueno_id`, `resenas`): el parser de tipos de supabase-js no los soporta. Los textos que ve el usuario sí van con ñ y tildes.
 - Datos sensibles (ficha de salud, documentos, datos privados) tienen tablas aparte con RLS
   estricta. No loguearlos nunca.
 - Validar toda entrada de formularios con zod en el servidor.

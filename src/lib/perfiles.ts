@@ -11,7 +11,7 @@ export async function perfilPublico(id: string) {
     supabase.from("perfiles").select(CAMPOS).eq("id", id).maybeSingle(),
     supabase.from("medios").select("id, tipo, ruta, epigrafe").eq("perfil_id", id).order("orden").order("creado_en"),
     supabase.from("puntajes_tatuadores").select("cantidad, promedio").eq("tatuador_id", id).maybeSingle(),
-    supabase.from("equipo").select("rol, estudio:estudios(id, nombre)").eq("perfil_id", id).neq("rol", "dueño"),
+    supabase.from("equipo").select("rol, estudio:estudios(id, nombre)").eq("perfil_id", id).neq("rol", "dueno"),
   ]);
   if (!perfil) return null;
   return { perfil, medios: medios ?? [], puntaje, equipo: equipo ?? [] };
