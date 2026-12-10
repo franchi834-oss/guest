@@ -66,10 +66,8 @@ export async function iniciarSuscripcion(d: { perfilId: string; email: string; r
   const montoArs = usdAArs(Number(plan.precio_usd), cotizacion.venta);
 
   if (viva) {
-    // Mismo plan y mismo precio: reutilizamos el link que ya tenía.
-    if (viva.plan_codigo === plan.codigo && Number(viva.monto_ars_actual) === montoArs && viva.mp_init_point) {
-      return viva.mp_init_point;
-    }
+    // Siempre generamos un link nuevo: el anterior pudo quedar vencido o atado a otra cuenta
+    // de Mercado Pago. La suscripción pendiente anterior se da de baja.
     if (viva.mp_preapproval_id) {
       await actualizarPreapproval(viva.mp_preapproval_id, { status: "cancelled" }).catch((e) =>
         console.error("No se pudo cancelar la suscripción pendiente anterior", e),
