@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Puente entre tatuadores y estudios.",
     start_url: "/",
     display: "standalone",
-    background_color: "#EEF1F4",
-    theme_color: "#1F8A70",
+    background_color: "#0d0d10",
+    theme_color: "#0d0d10",
     lang: "es-AR",
     icons: [
       { src: "/icono-192.png", sizes: "192x192", type: "image/png" },

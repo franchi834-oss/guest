@@ -71,9 +71,9 @@ export default async function Configuracion() {
           </label>
           <label className="fl">Tema
             <select name="tema" defaultValue={p.tema}>
-              <option value="sistema">Igual que mi celular</option>
-              <option value="claro">Claro</option>
               <option value="oscuro">Oscuro</option>
+              <option value="claro">Claro</option>
+              <option value="sistema">Igual que mi celular</option>
             </select>
           </label>
           <label className="sw"><span>Alto contraste</span><input type="checkbox" name="alto_contraste" defaultChecked={p.alto_contraste} /></label>

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /** Preferencias guardadas en `preferencias.datos` (jsonb). Siempre leer con este esquema. */
 export const esquemaPreferencias = z.object({
-  tema: z.enum(["sistema", "claro", "oscuro"]).catch("sistema"),
+  tema: z.enum(["sistema", "claro", "oscuro"]).catch("oscuro"),
   alto_contraste: z.boolean().catch(false),
   idioma: z.enum(["es", "en", "pt"]).catch("es"),
   notif_mensajes: z.boolean().catch(true),
