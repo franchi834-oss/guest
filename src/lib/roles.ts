@@ -57,6 +57,6 @@ export function seccionesDe(rol: Rol | null): Seccion[] {
 
 /** Barra inferior: las tres primeras del prototipo, con Descubrir solo para clientes. */
 export function navegacionInferior(rol: Rol | null): Seccion[] {
-  const rutas = rol === "cliente" ? ["/", "/tatuadores", "/descubrir"] : ["/", "/tatuadores", "/mensajes"];
+  const rutas = rol === "cliente" ? ["/", "/tatuadores", "/descubrir", "/perfil"] : ["/", "/tatuadores", "/mensajes", "/perfil"];
   return rutas.map((r) => SECCIONES.find((s) => s.ruta === r)!);
 }

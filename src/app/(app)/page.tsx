@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Avatar } from "@/components/avatar";
 import { Filtros } from "@/components/filtros";
 import { misBloqueados } from "@/lib/bloqueos";
 import { idCiudad, param } from "@/lib/busqueda";
 import { catalogos } from "@/lib/catalogos";
 import { TIPOS_PUBLICACION, lineaCondiciones } from "@/lib/estudios";
-import { nombreCiudad, rangoFechas } from "@/lib/formato";
+import { colorAvatar, iniciales, nombreCiudad, rangoFechas } from "@/lib/formato";
+import { urlPublica } from "@/lib/archivos";
 import { usuarioConRol } from "@/lib/usuario";
 
 export default async function Explorar({ searchParams }: PageProps<"/">) {
@@ -33,27 +33,50 @@ export default async function Explorar({ searchParams }: PageProps<"/">) {
   const lista = (data ?? []).filter((p) => !bloqueados.has(p.estudio.dueno_id));
   const esCliente = u.rol === "cliente";
 
+  // Una foto por estudio para la tarjeta: la primera de su galería.
+  const idsEstudios = [...new Set(lista.map((p) => p.estudio.id))];
+  const portadas = new Map<string, string>();
+  if (idsEstudios.length) {
+    const { data: fotos } = await u.supabase
+      .from("medios")
+      .select("estudio_id, ruta")
+      .in("estudio_id", idsEstudios)
+      .eq("tipo", "foto")
+      .order("orden")
+      .order("creado_en");
+    for (const f of fotos ?? []) if (f.estudio_id && !portadas.has(f.estudio_id)) portadas.set(f.estudio_id, f.ruta);
+  }
+
   return (
     <>
-      <h2>Estudios que buscan tatuadores</h2>
+      <h2>Explorá estudios</h2>
+      <p className="mute" style={{ marginBottom: 12 }}>Guest spots y residencias en estudios que buscan tatuadores.</p>
       <Filtros ciudades={ciudades} estilos={estilos} actual={filtro} conTipo />
       {lista.map((p) => {
         const e = p.estudio;
         const c = Array.isArray(p.condiciones) ? p.condiciones[0] : p.condiciones;
         const ciudadE = Array.isArray(e.ciudad) ? e.ciudad[0] : e.ciudad;
         return (
-          <Link key={p.id} href={`/estudios/${e.id}`} className="card" style={{ textDecoration: "none" }}>
-            <div className="row">
-              <Avatar id={e.id} nombre={e.nombre} />
-              <div className="grow">
-                <div className="kind">{TIPOS_PUBLICACION[p.tipo]} · {rangoFechas(p.desde, p.hasta, p.fechas_texto)}</div>
-                <h3>{e.nombre}{e.verificado_en && <span className="kind"> ✓</span>}</h3>
-                <div className="mute">{nombreCiudad(ciudadE)}</div>
-              </div>
+          <Link key={p.id} href={`/estudios/${e.id}`} className="tarjeta">
+            <div className="tarjeta-foto">
+              {portadas.has(e.id) ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={urlPublica("galeria", portadas.get(e.id)!)} alt={`Foto de ${e.nombre}`} loading="lazy" />
+              ) : (
+                <div className="tarjeta-portada" style={{ background: `linear-gradient(135deg, ${colorAvatar(e.id)}, #1b1b22)` }} aria-hidden="true">
+                  {iniciales(e.nombre)}
+                </div>
+              )}
+              <span className="tarjeta-chip">
+                {e.verificado_en ? "✓ Verificado · " : ""}{TIPOS_PUBLICACION[p.tipo]}
+              </span>
             </div>
-            <div>{p.estilos.map((s) => <span key={s} className="tag">{nombreEstilo(s)}</span>)}</div>
-            <div className="mute" style={{ marginTop: 8 }}>
-              {c ? lineaCondiciones(c) : esCliente ? "Tocá para ver el estudio" : "🔒 Condiciones solo para miembros"}
+            <div className="tarjeta-datos">
+              <span>{e.nombre} · {nombreCiudad(ciudadE)}</span>
+            </div>
+            <div className="mute">{rangoFechas(p.desde, p.hasta, p.fechas_texto)}{p.estilos.length ? ` · ${p.estilos.map(nombreEstilo).join(", ")}` : ""}</div>
+            <div style={{ marginTop: 4, fontSize: 14.5 }}>
+              {c ? <b>{lineaCondiciones(c)}</b> : esCliente ? "Tocá para ver el estudio" : "🔒 Condiciones solo para miembros"}
             </div>
           </Link>
         );
