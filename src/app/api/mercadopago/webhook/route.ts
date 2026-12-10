@@ -11,7 +11,9 @@ import { registrarCobro, sincronizarSuscripcion } from "@/lib/membresias";
  */
 export async function POST(request: Request) {
   const secreto = process.env.MP_WEBHOOK_SECRET;
-  if (!secreto) return new Response("Webhook sin configurar", { status: 503 });
+  // Sin clave no podemos verificar nada: respondemos OK para que Mercado Pago no reintente.
+  // La tarea diaria y el regreso del checkout igual mantienen todo al día.
+  if (!secreto) return new Response("Webhook sin configurar: ignorado");
 
   const url = new URL(request.url);
   const cuerpo = (await request.json().catch(() => ({}))) as { type?: string; data?: { id?: string | number } };

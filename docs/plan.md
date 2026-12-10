@@ -18,6 +18,7 @@ Se construye por etapas; el lanzamiento público es al final (todos los roles).
 - **Etapa 1:** cuenta de Mercado Pago Developers (credenciales de prueba primero). Pasos:
   1. Crear una aplicación en Mercado Pago Developers (tipo "Suscripciones").
   2. Cargar en Vercel `MP_ACCESS_TOKEN` (Access Token de prueba) — Claude lo pide con el formulario seguro, nunca por chat.
-  3. En la aplicación → Webhooks: URL `https://<dominio>/api/mercadopago/webhook`, eventos "Planes y suscripciones"; copiar la clave secreta a `MP_WEBHOOK_SECRET`.
+  3. En la aplicación → Webhooks: URL `https://guest-franchi834-oss.vercel.app/api/mercadopago/webhook`, eventos "Planes y suscripciones". ✅ Configurado.
+  4. Opcional: copiar la clave secreta del webhook a `MP_WEBHOOK_SECRET` (desde una computadora: en la tablet el panel no la deja copiar). Sin ella la app funciona igual: la membresía se activa al volver del pago y la tarea diaria anota los cobros; con ella, todo se actualiza al instante.
 - **Etapa 2:** contrato con proveedor de verificación de identidad.
 - **Etapa 6:** contador (facturación), abogado (términos y privacidad), dominio.

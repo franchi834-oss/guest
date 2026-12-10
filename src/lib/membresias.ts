@@ -5,9 +5,11 @@ import { actualizarCotizacion, cotizacionVigente } from "@/lib/precios/servidor"
 import { puedeSumarOtraParte, type Rol } from "@/lib/roles";
 import {
   actualizarPreapproval,
+  buscarPagosAutorizados,
   crearPreapproval,
   obtenerPagoAutorizado,
   obtenerPreapproval,
+  type PagoAutorizado,
   type Preapproval,
 } from "@/lib/mercadopago/api";
 import { estadoLocal, nuevoPeriodoHasta } from "@/lib/mercadopago/estados";
@@ -158,24 +160,33 @@ export async function sincronizarSuscripcion(preapprovalId: string, pre?: Preapp
   return { id: sus.id, ...cambios };
 }
 
-/** Registra un cobro mensual (authorized_payment) como pago y actualiza la suscripción. */
+/** Registra un cobro mensual (authorized_payment) como pago y actualiza la suscripción. Lo llama el webhook. */
 export async function registrarCobro(pagoAutorizadoId: string) {
-  const db = supabaseAdmin();
   const cobro = await obtenerPagoAutorizado(pagoAutorizadoId);
   if (!cobro.preapproval_id) return null;
   const sincronizada = await sincronizarSuscripcion(cobro.preapproval_id);
   if (!sincronizada) return null;
-  const suscripcionId = sincronizada.id;
+  await guardarCobro(sincronizada.id, cobro);
+  return sincronizada.id;
+}
 
+/**
+ * Anota un cobro aprobado en `pagos`. Es idempotente: si ya estaba anotado no lo toca,
+ * así no cambia la cotización congelada de cobros viejos. Devuelve true si lo anotó ahora.
+ */
+async function guardarCobro(suscripcionId: string, cobro: PagoAutorizado): Promise<boolean> {
   const pagoId = cobro.payment?.id ? String(cobro.payment.id) : null;
-  if (pagoId && cobro.payment?.status === "approved") {
-    const { data: sus } = await db
-      .from("suscripciones")
-      .select("perfil_id, monto_usd, cotizacion_id, cotizacion_venta")
-      .eq("id", suscripcionId)
-      .single();
-    if (!sus) return null;
-    const { error } = await db.from("pagos").upsert(
+  if (!pagoId || cobro.payment?.status !== "approved") return false;
+  const db = supabaseAdmin();
+  const { data: sus } = await db
+    .from("suscripciones")
+    .select("perfil_id, monto_usd, cotizacion_id, cotizacion_venta")
+    .eq("id", suscripcionId)
+    .single();
+  if (!sus) return false;
+  const { data, error } = await db
+    .from("pagos")
+    .upsert(
       {
         tipo: "membresia",
         pagador_id: sus.perfil_id,
@@ -189,11 +200,11 @@ export async function registrarCobro(pagoAutorizadoId: string) {
         mp_payment_id: pagoId,
         detalle: { preapproval_id: cobro.preapproval_id, pago_autorizado_id: String(cobro.id) },
       },
-      { onConflict: "mp_payment_id" },
-    );
-    if (error) throw error;
-  }
-  return suscripcionId;
+      { onConflict: "mp_payment_id", ignoreDuplicates: true },
+    )
+    .select("id");
+  if (error) throw error;
+  return (data?.length ?? 0) > 0;
 }
 
 /** Cancela la membresía. Sigue valiendo hasta el final del período ya pagado. */
@@ -224,6 +235,7 @@ export async function cancelarSuscripcion(perfilId: string) {
 /**
  * Tarea diaria:
  * - sincroniza con Mercado Pago las suscripciones vivas (por si se perdió una notificación);
+ * - anota en `pagos` los cobros mensuales aprobados que todavía no estén anotados;
  * - una vez por mes, actualiza el monto en pesos de cada membresía al dólar del día.
  */
 export async function mantenerMembresias() {
@@ -235,7 +247,7 @@ export async function mantenerMembresias() {
     .not("mp_preapproval_id", "is", null);
   if (error) throw error;
 
-  const resultado = { sincronizadas: 0, montosActualizados: 0, errores: 0 };
+  const resultado = { sincronizadas: 0, cobrosAnotados: 0, montosActualizados: 0, errores: 0 };
   const cotizacion = await cotizacionParaCobrar().catch(() => null);
   const haceUnMes = Date.now() - 28 * 86_400_000;
 
@@ -244,6 +256,11 @@ export async function mantenerMembresias() {
       const pre = await obtenerPreapproval(s.mp_preapproval_id!);
       await sincronizarSuscripcion(s.mp_preapproval_id!, pre);
       resultado.sincronizadas++;
+
+      // Cobros del mes: los busca aunque no haya llegado (o no esté configurado) el webhook.
+      for (const cobro of await buscarPagosAutorizados(s.mp_preapproval_id!)) {
+        if (await guardarCobro(s.id, cobro)) resultado.cobrosAnotados++;
+      }
 
       const ultimo = new Date(s.monto_actualizado_en ?? s.creado_en).getTime();
       if (cotizacion && pre.status === "authorized" && s.monto_usd !== null && ultimo < haceUnMes) {

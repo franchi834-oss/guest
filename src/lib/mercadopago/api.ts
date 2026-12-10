@@ -97,3 +97,11 @@ export function actualizarPreapproval(id: string, cambios: { status?: "cancelled
 export function obtenerPagoAutorizado(id: string) {
   return mp<PagoAutorizado>(`/authorized_payments/${encodeURIComponent(id)}`);
 }
+
+/** Cobros (authorized_payments) de una suscripción, los más recientes. */
+export async function buscarPagosAutorizados(preapprovalId: string) {
+  const r = await mp<{ results?: PagoAutorizado[] }>(
+    `/authorized_payments/search?preapproval_id=${encodeURIComponent(preapprovalId)}&limit=50`,
+  );
+  return r.results ?? [];
+}
